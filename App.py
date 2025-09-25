@@ -31,12 +31,12 @@ def predict_datapoint():
             Classes = float(request.form.get('Classes'))
             Region = float(request.form.get('Region'))
 
-            # ✅ Scale inputs
+           
             new_data_scaled = standard_scaler.transform(
                 [[Temperature, RH, Ws, Rain, FFMC, DMC, ISI, Classes, Region]]
             )
 
-            # ✅ Predict
+            
             result = ridge_model.predict(new_data_scaled)
 
             return render_template('home.html', results=result[0])
